@@ -1,0 +1,248 @@
+"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Questionnaire Gravitation - Niveau Seconde</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f4f6fa; color: #333; }
+    h1 { text-align: center; color: #222; }
+    .question { margin: 20px 0; padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    button { display: block; margin: 30px auto; padding: 10px 20px; font-size: 16px; background: #4CAF50; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #45a049; }
+    #resultat { text-align: center; font-size: 18px; font-weight: bold; margin-top: 20px; }
+    .correct { color: green; font-weight: bold; }
+    .incorrect { color: red; font-weight: bold; }
+    .explanation { margin-top: 5px; font-size: 14px; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Quiz : La Gravitation (Seconde)</h1>
+  <form id="quizForm">
+
+    <div class="question">
+      <p>1. Quelle est la formule de la loi universelle de la gravitation ?</p>
+      <label><input type="radio" name="q1" value="0"> F = m * g</label><br>
+      <label><input type="radio" name="q1" value="1"> F = G * (m1 * m2) / d²</label><br>
+      <label><input type="radio" name="q1" value="0"> E = m * c²</label><br>
+      <div class="explanation" id="exp1"></div>
+    </div>
+
+    <div class="question">
+      <p>2. Quelle est la valeur approximative de g à la surface de la Terre ?</p>
+      <label><input type="radio" name="q2" value="0"> 1 m/s²</label><br>
+      <label><input type="radio" name="q2" value="1"> 9,8 m/s²</label><br>
+      <label><input type="radio" name="q2" value="0"> 100 m/s²</label><br>
+      <div class="explanation" id="exp2"></div>
+    </div>
+
+    <div class="question">
+      <p>3. Que représente G dans la formule de Newton ?</p>
+      <label><input type="radio" name="q3" value="1"> La constante universelle de gravitation</label><br>
+      <label><input type="radio" name="q3" value="0"> L’accélération de la pesanteur</label><br>
+      <label><input type="radio" name="q3" value="0"> La masse de la Terre</label><br>
+      <div class="explanation" id="exp3"></div>
+    </div>
+
+    <div class="question">
+      <p>4. L’unité de la force de gravitation est :</p>
+      <label><input type="radio" name="q4" value="1"> Le Newton (N)</label><br>
+      <label><input type="radio" name="q4" value="0"> Le Joule (J)</label><br>
+      <label><input type="radio" name="q4" value="0"> Le Watt (W)</label><br>
+      <div class="explanation" id="exp4"></div>
+    </div>
+
+    <div class="question">
+      <p>5. Quelle grandeur est universelle, la masse ou le poids ?</p>
+      <label><input type="radio" name="q5" value="1"> La masse</label><br>
+      <label><input type="radio" name="q5" value="0"> Le poids</label><br>
+      <div class="explanation" id="exp5"></div>
+    </div>
+
+    <div class="question">
+      <p>6. Le poids d’un objet dépend de :</p>
+      <label><input type="radio" name="q6" value="1"> La masse et l’intensité de pesanteur locale</label><br>
+      <label><input type="radio" name="q6" value="0"> Uniquement de la masse</label><br>
+      <label><input type="radio" name="q6" value="0"> Uniquement de g</label><br>
+      <div class="explanation" id="exp6"></div>
+    </div>
+
+    <div class="question">
+      <p>7. La force de gravitation entre deux corps :</p>
+      <label><input type="radio" name="q7" value="1"> Diminue avec le carré de la distance</label><br>
+      <label><input type="radio" name="q7" value="0"> Augmente avec la distance</label><br>
+      <label><input type="radio" name="q7" value="0"> Est indépendante de la distance</label><br>
+      <div class="explanation" id="exp7"></div>
+    </div>
+
+    <div class="question">
+      <p>8. Pourquoi les astronautes sont-ils en “apesanteur” dans l’ISS ?</p>
+      <label><input type="radio" name="q8" value="0"> Parce que la gravité n’existe pas dans l’espace</label><br>
+      <label><input type="radio" name="q8" value="1"> Parce qu’ils sont en chute libre permanente autour de la Terre</label><br>
+      <label><input type="radio" name="q8" value="0"> Parce que l’ISS annule la gravité</label><br>
+      <div class="explanation" id="exp8"></div>
+    </div>
+
+    <div class="question">
+      <p>9. Que vaut la force de gravitation entre deux objets de masse nulle ?</p>
+      <label><input type="radio" name="q9" value="1"> Nulle</label><br>
+      <label><input type="radio" name="q9" value="0"> Infinie</label><br>
+      <label><input type="radio" name="q9" value="0"> Très grande</label><br>
+      <div class="explanation" id="exp9"></div>
+    </div>
+
+    <div class="question">
+      <p>10. La masse de la Terre est environ :</p>
+      <label><input type="radio" name="q10" value="1"> 6 × 10^24 kg</label><br>
+      <label><input type="radio" name="q10" value="0"> 6 × 10^20 kg</label><br>
+      <label><input type="radio" name="q10" value="0"> 6 × 10^30 kg</label><br>
+      <div class="explanation" id="exp10"></div>
+    </div>
+
+    <div class="question">
+      <p>11. La gravitation est :</p>
+      <label><input type="radio" name="q11" value="1"> Toujours attractive</label><br>
+      <label><input type="radio" name="q11" value="0"> Toujours répulsive</label><br>
+      <label><input type="radio" name="q11" value="0"> Attractive ou répulsive</label><br>
+      <div class="explanation" id="exp11"></div>
+    </div>
+
+    <div class="question">
+      <p>12. Le poids d’un objet de 10 kg sur Terre est :</p>
+      <label><input type="radio" name="q12" value="0"> 10 N</label><br>
+      <label><input type="radio" name="q12" value="1"> Environ 98 N</label><br>
+      <label><input type="radio" name="q12" value="0"> 9800 N</label><br>
+      <div class="explanation" id="exp12"></div>
+    </div>
+
+    <div class="question">
+      <p>13. Quelle est la planète dont la gravité est la plus forte dans le système solaire ?</p>
+      <label><input type="radio" name="q13" value="0"> La Terre</label><br>
+      <label><input type="radio" name="q13" value="0"> Saturne</label><br>
+      <label><input type="radio" name="q13" value="1"> Jupiter</label><br>
+      <div class="explanation" id="exp13"></div>
+    </div>
+
+    <div class="question">
+      <p>14. L’unité de la constante G est :</p>
+      <label><input type="radio" name="q14" value="1"> N·m²/kg²</label><br>
+      <label><input type="radio" name="q14" value="0"> N/kg</label><br>
+      <label><input type="radio" name="q14" value="0"> J/kg</label><br>
+      <div class="explanation" id="exp14"></div>
+    </div>
+
+    <div class="question">
+      <p>15. La gravitation explique :</p>
+      <label><input type="radio" name="q15" value="0"> La lumière</label><br>
+      <label><input type="radio" name="q15" value="1"> Le mouvement des planètes et satellites</label><br>
+      <label><input type="radio" name="q15" value="0"> Les réactions chimiques</label><br>
+      <div class="explanation" id="exp15"></div>
+    </div>
+
+    <div class="question">
+      <p>16. Sur la Lune, g vaut environ :</p>
+      <label><input type="radio" name="q16" value="0"> 9,8 m/s²</label><br>
+      <label><input type="radio" name="q16" value="1"> 1,6 m/s²</label><br>
+      <label><input type="radio" name="q16" value="0"> 0 m/s²</label><br>
+      <div class="explanation" id="exp16"></div>
+    </div>
+
+    <div class="question">
+      <p>17. Plus un corps est massif :</p>
+      <label><input type="radio" name="q17" value="1"> Plus il attire fortement</label><br>
+      <label><input type="radio" name="q17" value="0"> Moins il attire</label><br>
+      <label><input type="radio" name="q17" value="0"> Cela ne change rien</label><br>
+      <div class="explanation" id="exp17"></div>
+    </div>
+
+    <div class="question">
+      <p>18. Pourquoi reste-t-on “collé” au sol sur Terre ?</p>
+      <label><input type="radio" name="q18" value="1"> À cause de la gravité terrestre</label><br>
+      <label><input type="radio" name="q18" value="0"> Grâce au champ magnétique</label><br>
+      <label><input type="radio" name="q18" value="0"> À cause de l’air</label><br>
+      <div class="explanation" id="exp18"></div>
+    </div>
+
+    <div class="question">
+      <p>19. Que permet l’étude de la gravitation de Newton ?</p>
+      <label><input type="radio" name="q19" value="0"> Expliquer la structure des atomes</label><br>
+      <label><input type="radio" name="q19" value="1"> Décrire les trajectoires planétaires</label><br>
+      <label><input type="radio" name="q19" value="0"> Prévoir les réactions nucléaires</label><br>
+      <div class="explanation" id="exp19"></div>
+    </div>
+
+    <div class="question">
+      <p>20. La valeur numérique de G est environ :</p>
+      <label><input type="radio" name="q20" value="1"> 6,67 × 10^-11 N·m²/kg²</label><br>
+      <label><input type="radio" name="q20" value="0"> 9,8 N/kg</label><br>
+      <label><input type="radio" name="q20" value="0"> 3,00 × 10^8 m/s</label><br>
+      <div class="explanation" id="exp20"></div>
+    </div>
+
+  </form>
+
+  <button type="button" onclick="corriger()">Valider mes réponses</button>
+  <div id="resultat"></div>
+
+  <script>
+    const corrections = {
+      q1: "La formule est F = G * (m1 * m2) / d².",
+      q2: "La valeur de g sur Terre est environ 9,8 m/s².",
+      q3: "G est la constante universelle de gravitation.",
+      q4: "L’unité de la force est le Newton (N).",
+      q5: "La masse est universelle, le poids dépend de g.",
+      q6: "Le poids dépend de la masse ET de g.",
+      q7: "La force diminue avec le carré de la distance.",
+      q8: "Les astronautes sont en chute libre permanente.",
+      q9: "Si la masse est nulle, la force est nulle.",
+      q10: "La masse de la Terre est 6 × 10^24 kg.",
+      q11: "La gravitation est toujours attractive.",
+      q12: "Poids = m*g = 10*9,8 = 98 N.",
+      q13: "C’est Jupiter qui a la plus forte gravité.",
+      q14: "Unité : N·m²/kg².",
+      q15: "Newton explique les trajectoires planétaires.",
+      q16: "Sur la Lune, g ≈ 1,6 m/s².",
+      q17: "Plus un corps est massif, plus il attire.",
+      q18: "On reste au sol grâce à la gravité terrestre.",
+      q19: "Newton décrit les trajectoires planétaires.",
+      q20: "G ≈ 6,67 × 10^-11 N·m²/kg²."
+    };
+
+    function corriger() {
+      const form = document.forms['quizForm'];
+      let score = 0;
+
+      for (let i = 1; i <= 20; i++) {
+        const q = form['q'+i];
+        if (!q) continue;
+
+        let bonneReponse = null;
+        for (let j = 0; j < q.length; j++) {
+          if (q[j].value === "1") bonneReponse = q[j];
+          q[j].parentNode.style.fontWeight = "normal";
+          q[j].parentNode.style.color = "#000";
+        }
+
+        for (let j = 0; j < q.length; j++) {
+          if (q[j].checked) {
+            if (q[j].value === "1") {
+              score++;
+              q[j].parentNode.style.color = "green";
+              q[j].parentNode.style.fontWeight = "bold";
+            } else {
+              q[j].parentNode.style.color = "red";
+              q[j].parentNode.style.fontWeight = "bold";
+              if (bonneReponse) {
+                bonneReponse.parentNode.style.color = "green";
+                bonneReponse.parentNode.style.fontWeight = "bold";
+              }
+            }
+          }
+        }
+        document.getElementById("exp"+i).innerText = corrections["q"+i];
+      }
+
+      document.getElementById('resultat').innerText = "Score : " + score + " / 20";
+    }
+  </script>
+</body>
+</html>"""
